@@ -2,7 +2,7 @@
 
 ## Сборка и окружение
 
-Node: v22.22.1 · Browser/version: Google Chrome 157, Playwright Chromium 159 · Commit: `514a0e4`
+Node: v22.22.1 · Browser/version: Google Chrome 157, Playwright Chromium 159 · Commit: `a1a3f3d`
 
 ## Тестирование
 

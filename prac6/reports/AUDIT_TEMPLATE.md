@@ -1,6 +1,6 @@
 # 01. Аудит CSS-архитектуры
 
-Автор / группа: Прилуцкий Владислав Олегович, 2024-ФГИИБ-ИС-2б · Репозиторий: https://github.com/Scammer-programmer/Web-dev-/tree/main/prac6 · Commit до правок: `ab838fd`
+Автор / группа: Прилуцкий Владислав Олегович, 2024-ФГИИБ-ИС-2б · Репозиторий: https://github.com/Scammer-programmer/Web-dev-/tree/main/prac6 · Commit до правок: `a55d7f3`
 
 ## Гипотеза о причине (до изменения кода)
 
