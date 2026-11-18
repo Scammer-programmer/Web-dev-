@@ -10,25 +10,34 @@ function toggleTheme() {
 }
 themeToggle.addEventListener('click', toggleTheme);
 
-// INCIDENT D08: the window is opened, but not in a modal state.
+// Модальное окно и возврат фокуса
+let opener = null;
 for (const trigger of document.querySelectorAll('#open-dialog, [data-open-dialog]')) {
-  trigger.addEventListener('click', () => dialog.show());
+  trigger.addEventListener('click', () => { opener = trigger; dialog.showModal(); });
 }
+dialog.addEventListener('close', () => opener?.focus());
 
+// Ошибка только после blur или submit
 const form = document.querySelector('#demo-form');
+function validate(input) {
+  const invalid = !input.checkValidity();
+  const hint = document.getElementById(input.getAttribute('aria-describedby'));
+  hint.dataset.text ??= hint.textContent;
+  input.setAttribute('aria-invalid', String(invalid));
+  hint.textContent = invalid ? input.dataset.error : hint.dataset.text;
+  return invalid;
+}
 for (const input of form.querySelectorAll('input[required]')) {
-  input.addEventListener('blur', () => input.setAttribute('aria-invalid', String(!input.checkValidity())));
+  input.addEventListener('blur', () => validate(input));
   input.addEventListener('input', () => {
-    if (input.hasAttribute('aria-invalid')) input.setAttribute('aria-invalid', String(!input.checkValidity()));
+    if (input.hasAttribute('aria-invalid')) validate(input);
   });
 }
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   let hasErrors = false;
   for (const input of form.querySelectorAll('input[required]')) {
-    const invalid = !input.checkValidity();
-    input.setAttribute('aria-invalid', String(invalid));
-    if (invalid) hasErrors = true;
+    if (validate(input) && !hasErrors) { hasErrors = true; input.focus(); }
   }
   document.querySelector('#form-feedback').textContent = hasErrors ? 'Исправьте поля формы.' : 'Данные прошли проверку.';
 });
