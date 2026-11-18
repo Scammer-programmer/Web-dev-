@@ -1,0 +1,17 @@
+/* Состояния. Только в рамках своего семейства, без глобальных классов */
+.ui-button:hover:not(:disabled) { transform: translateY(-1px); }
+.ui-button--primary:hover:not(:disabled) { background: var(--color-accent-hover); }
+.ui-button--secondary:hover:not(:disabled), .ui-button--ghost:hover:not(:disabled) { background: var(--color-surface-alt); }
+.ui-button--danger:hover:not(:disabled) { background: var(--color-danger-strong-hover); }
+.ui-button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.ui-button:active:not(:disabled) { transform: translateY(0); }
+.ui-button:disabled { opacity: .45; cursor: not-allowed; }
+.ui-field:has(input[aria-invalid="true"]) input { border-color: var(--color-danger); background: var(--color-danger-bg); }
+.ui-field:has(input[aria-invalid="true"]) .ui-field__hint { color: var(--color-danger); }
+.ui-field:has(input[aria-invalid="false"]) input { border-color: var(--color-success); }
+.ui-switch input:focus-visible + .ui-switch__track { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.ui-alert { transition: background-color 240ms, color 240ms; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-button, .ui-switch__track, .ui-switch__thumb, .ui-alert { transition: none; }
+  .ui-button:hover:not(:disabled) { transform: none; }
+}
