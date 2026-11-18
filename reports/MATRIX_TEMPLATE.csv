@@ -1,15 +1,46 @@
 Компонент;Вариант;Состояние;Тема;Ширина_px;Ожидаемое поведение;Факт_до;Факт_после;Статус_OK_FAIL;Доказательство
-button;primary;default;light;1440;;;;;
-button;primary;focus-visible;dark;375;;;;;
-button;danger;hover;light;768;;;;;
-button;secondary;disabled;dark;320;;;;;
-field;email;untouched-invalid;light;1440;;;;;
-field;email;invalid-after-blur;dark;375;;;;;
-card;featured;long-text;light;320;;;;;
-card;default;nested-alert;dark;375;;;;;
-tag;danger;static;light;375;;;;;
-alert;warning;dark-contrast;dark;375;;;;;
-switch;enabled;keyboard-space;light;375;;;;;
-switch;disabled;tab-skip;dark;375;;;;;
-dialog;open;modal-focus;light;1024;;;;;
-dialog;closed;escape-focus-return;dark;375;;;;;
+button;primary;default;light;1440;Фон accent из токена;Фон #2939a8 от вендора;Фон #3659d9;OK;devtools/кнопка после.png
+button;primary;focus-visible;dark;375;Видимый outline focus;outline none;Оранжевый outline 3px;OK;test 05
+button;danger;hover;light;768;Фон danger-strong-hover;Всегда #a41e24 important;Фон #971d2a;OK;devtools/удалить.png
+button;secondary;disabled;dark;320;Нативный disabled, opacity .45;Синий фон от вендора;Прозрачность и cursor not-allowed;OK;after/320 тёмная.png
+field;email;untouched-invalid;light;1440;Нет ошибки до ввода;Красное поле сразу;Обычная рамка;OK;e2e field, devtools/поле.png
+field;email;invalid-after-blur;dark;375;aria-invalid true, красная рамка, текст ошибки;Красное до blur;Рамка danger и подсказка что исправить;OK;after/ошибка поля.png
+card;featured;long-text;light;320;Перенос без overflow;Overflow от min-width 22rem;overflow 0;OK;after/320 светлая.png
+card;default;nested-alert;dark;375;Текст алерта .83rem;11px от .ui-card p;13.28px;OK;qa-result.txt
+tag;danger;static;light;375;Фон danger-bg, не кнопка;Красный фон как у кнопки;Розовый фон, тёмно-красный текст;OK;devtools/метка после.png
+alert;warning;dark-contrast;dark;375;Контраст не ниже 4.5;Текст #111827 на тёмном;Контраст 8.56;OK;qa-result.txt
+switch;enabled;keyboard-space;light;375;Tab доходит, Space переключает;display none, недоступен;Фокус и переключение;OK;e2e switch
+switch;disabled;tab-skip;dark;375;Tab пропускает;Недоступны все;Tab пропускает disabled;OK;qa-result.txt
+dialog;open;modal-focus;light;1024;:modal, Tab внутри окна;show(), фокус уходит на страницу;Фокус остаётся в окне;OK;after/диалог.png, e2e dialog
+dialog;closed;escape-focus-return;dark;375;Esc закрывает, фокус на кнопке;Esc не работал;Фокус на #open-dialog;OK;e2e dialog
+button;ghost;hover;light;1024;Фон surface-alt;Синий фон от вендора;Светлый фон;OK;qa-result.txt
+button;primary;active;dark;1440;Сдвиг сброшен при нажатии;Работало;Работает;OK;qa-result.txt
+button;primary;theme-switch;dark;1440;Цвет меняется с темой;Не менялся;rgb(144, 166, 255);OK;e2e primary
+button;danger;contrast;dark;1920;Контраст не ниже 4.5;Белый на красном от вендора;8.54;OK;qa-result.txt
+button;sm/md/lg;sizes;light;1920;Три высоты из одной базы;Одинаковый padding вендора;2.15 2.75 3.25rem;OK;after/1920 светлая.png
+button;primary;mobile-width;light;320;Кнопки шапки на всю ширину;Работало;Работает;OK;after/320 светлая.png
+button;primary;in-card-vs-outside;light;1440;Одинаковый вид в карточке и вне;Зависел от #workbench;Одинаковый;OK;after/1440 светлая.png
+field;name;valid-after-input;light;1024;Валидное значение не красное;Оставалось :invalid логикой;aria-invalid false, рамка success;OK;qa-result.txt
+field;form;submit-empty;light;768;Все поля в ошибке, фокус на первом;Нет фокуса;Фокус на первом невалидном;OK;qa-result.txt
+field;email;focus-visible;dark;1024;Видимый outline;outline none от вендора;Outline focus;OK;after/ошибка поля.png
+field;email;narrow;light;320;Поле не шире экрана;min-width 20rem;overflow 0;OK;e2e overflow
+card;featured;dark-theme;dark;1024;Рамка accent из токена;Работало;Работает;OK;after/1024 тёмная.png
+card;default;nested-alert-text;light;1440;Стили карточки не меняют алерт;Шрифт алерта .69rem;Свой размер .83rem;OK;devtools
+card;grid;768-one-column;dark;768;Одна колонка до 720;Работало;Работает;OK;after/768 тёмная.png
+tag;danger;nested-in-card;dark;375;Тот же вид что вне карточки;Лишний отступ 1rem от :is;Одинаковый;OK;after/375 тёмная.png
+tag;all;hover;light;1024;Нет pointer и filter;pointer и затемнение;Нет реакции;OK;qa-result.txt
+tag;success/warning;contrast;dark;1440;Контраст не ниже 4.5;Работало;7.46 и 7.44;OK;qa-result.txt
+tag;long-text;wrap;light;320;Перенос текста метки;nowrap;Переносится;OK;after/320 светлая.png
+alert;danger;not-global;light;1440;Фон danger-bg, не кнопочный;Красный фон от .is-danger;Розовый фон;OK;after/1440 светлая.png
+alert;info;dismiss;light;768;Кнопка закрывает алерт;Работало;Работает;OK;e2e alert
+alert;all;restore;dark;768;Восстановление 4 алертов;Работало;Работает;OK;e2e alert
+alert;dismiss;accessible-name;light;375;aria-label у кнопки;Было;Есть;OK;index.html
+alert;all;dark-contrast;dark;1920;Контраст не ниже 4.5;1.3 до 1.5;8.56 до 10.90;OK;qa-result.txt
+switch;enabled;focus-visible;light;768;Outline на треке;Фокуса нет;Оранжевый outline;OK;after/фокус переключателя.png
+switch;checked;dark;dark;1024;Трек accent;Работало;Работает;OK;after/1024 тёмная.png
+switch;disabled;click;light;1440;Не переключается, cursor not-allowed;Работало без cursor;Нативный disabled;OK;qa-result.txt
+dialog;open;backdrop;dark;1920;Фон затемнён, страница неактивна;Нет backdrop;Backdrop с blur;OK;after/диалог.png
+dialog;open;close-button-name;light;320;Кнопка × с aria-label;Было;Есть;OK;index.html
+legacy;widget;isolation;light;1440;Виджет свой вид, библиотека не задета;Вендор менял кнопки и поля;Georgia, радиус 0 только в виджете;OK;qa-result.txt
+page;all;reduced-motion;light;1440;Без transition и сдвигов;Анимации всегда;transition 0s;OK;qa-result.txt, emulateMedia
+page;all;overflow;dark;1920;Нет горизонтального скролла;Скролл на 320 и 375;0 на 6 ширинах в 2 темах;OK;e2e overflow, qa-result.txt

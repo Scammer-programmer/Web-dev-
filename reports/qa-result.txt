@@ -1,0 +1,54 @@
+light 320: overflow 0
+light 375: overflow 0
+light 768: overflow 0
+light 1024: overflow 0
+light 1440: overflow 0
+light 1920: overflow 0
+light #buttons .ui-button--primary контраст 5.85
+light #buttons .ui-button--secondary контраст 15.54
+light #buttons .ui-button--ghost контраст 14.79
+light #buttons .ui-button--danger контраст 6.49
+light #tags .ui-tag--neutral контраст 5.69
+light #tags .ui-tag--success контраст 5.00
+light #tags .ui-tag--warning контраст 6.14
+light #tags .ui-tag--danger контраст 5.46
+light .ui-alert--info контраст 14.23
+light .ui-alert--success контраст 14.24
+light .ui-alert--warning контраст 14.33
+light .ui-alert--danger контраст 14.06
+dark 320: overflow 0
+dark 375: overflow 0
+dark 768: overflow 0
+dark 1024: overflow 0
+dark 1440: overflow 0
+dark 1920: overflow 0
+dark #buttons .ui-button--primary контраст 7.60
+dark #buttons .ui-button--secondary контраст 13.91
+dark #buttons .ui-button--ghost контраст 12.18
+dark #buttons .ui-button--danger контраст 8.54
+dark #tags .ui-tag--neutral контраст 8.02
+dark #tags .ui-tag--success контраст 7.46
+dark #tags .ui-tag--warning контраст 7.44
+dark #tags .ui-tag--danger контраст 6.15
+dark .ui-alert--info контраст 10.14
+dark .ui-alert--success контраст 9.84
+dark .ui-alert--warning контраст 8.56
+dark .ui-alert--danger контраст 10.90
+Tab после 1 переключателя switch-autosave
+Tab после 2 переключателя Открыть окно настроек
+outline переключателя solid
+Space checked true
+Tab в диалоге true
+фокус после Esc open-dialog
+виджет rgb(36, 59, 107) / 0px / Georgia, serif
+кнопка вне карточки радиус 12px
+текст алерта в карточке 13.28px
+валидное после blur true
+reduced transition 0s
+ghost hover bg rgb(248, 249, 255)
+tag hover auto none
+active transform matrix(1, 0, 0, 1, 0, 0)
+submit focus user-name true true Исправьте поля формы.
+locked false not-allowed
+disabled btn 0.45 not-allowed
+sizes 34.390625 44 53.1875 44
