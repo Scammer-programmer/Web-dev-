@@ -1,0 +1,7 @@
+/* vendor выше base, иначе у виджета слетает шрифт кнопки и отступ текста. Но ниже components, чтобы не перебивал наши кнопки */
+@layer reset, tokens, base, vendor, components, states, utilities;
+@import url('./vendor.css') layer(vendor);
+@import url('./tokens.css') layer(tokens);
+@import url('./base.css') layer(base);
+@import url('./ui.css') layer(components);
+@import url('./incident.css') layer(components);

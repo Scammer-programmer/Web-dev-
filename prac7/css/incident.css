@@ -1,0 +1,27 @@
+.incident-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 48rem) {
+  .incident-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.incident-card {
+  min-width: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+/* рамка только у карточки, где danger-метка прямо в шапке */
+.incident-card:has(> .incident-card__head > .ui-tag--danger) {
+  border-color: var(--color-danger);
+  border-inline-start-width: 4px;
+}
+.incident-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
+.incident-card__id { color: var(--color-muted); font-size: .75rem; }
+.incident-card__title { overflow-wrap: anywhere; font-size: 1.1rem; margin: .9rem 0; }
+.incident-card__description { color: var(--color-muted); font-size: .78rem; }
+.incident-card__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.incident-card__actions > .ui-button { flex: 1 1 12rem; }
