@@ -1,0 +1,111 @@
+* { box-sizing: border-box }
+body { margin: 0 }
+body { background: var(--bg) }
+body { color: var(--text) }
+body { font: 16px/1.5 system-ui, sans-serif }
+
+.page-header, main { max-width: 1232px }
+.page-header, main { margin-inline: auto }
+.page-header, main { padding: var(--space) }
+
+.page-header { display: flex }
+.page-header { justify-content: space-between }
+.page-header { align-items: center }
+.page-header { gap: 8px }
+.page-header strong { font-size: 1.375rem }
+h1 { margin: 0 0 12px }
+h1 { font-size: 1.875rem }
+
+.stats, .toolbar, .projects { display: grid }
+.stats, .toolbar, .projects { gap: var(--space) }
+.stats, .toolbar, .projects { margin-block: 0 24px }
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.stats { gap: clamp(8px, 2vw, 16px) }
+.stats > div { padding: clamp(8px, 2vw, 12px) }
+.stats > div { font-size: .75rem }
+.stats > div { overflow-wrap: anywhere }
+.stats strong { display: block }
+.stats strong { font-size: 1.5rem }
+
+.stats > div, .project, dialog { background: var(--surface) }
+.stats > div, .project, dialog { border: 1px solid var(--border) }
+.stats > div, .project, dialog { border-radius: var(--radius) }
+
+button, input, select, textarea { font: inherit }
+button, input, select, textarea { color: var(--text) }
+button, input, select, textarea { background: var(--surface) }
+button, input, select, textarea { border: 1px solid var(--border) }
+button, input, select, textarea { border-radius: var(--radius) }
+button, input, select, textarea { min-height: 44px }
+button, input, select, textarea { min-width: 0 }
+button, input, select, textarea { max-width: 100% }
+button, input, select, textarea { padding: 8px 12px }
+button { cursor: pointer }
+button:disabled { opacity: .55 }
+button:disabled { cursor: default }
+#theme, #retry, #reset, [type="submit"] { background: var(--accent) }
+#theme, #retry, #reset, [type="submit"] { color: var(--on-accent) }
+#theme { font-size: .8125rem }
+#theme[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--on-accent) }
+.toolbar { gap: 8px }
+.toolbar button { text-align: left }
+
+.projects { grid-template-columns: minmax(0, 1fr) }
+.project { display: grid }
+.project { grid-template-rows: auto 1fr auto auto auto }
+.project { gap: 8px }
+.project { padding: 12px }
+.project { overflow-wrap: anywhere }
+.project h2, .project p, dialog h2 { margin: 0 }
+.project h2 { font-size: 1.125rem }
+.project p { font-size: .875rem }
+.progress { display: grid }
+.progress { gap: 5px }
+.progress { font-size: .8125rem }
+progress { appearance: none }
+progress { width: 100% }
+progress { height: 9px }
+progress, progress::-webkit-progress-bar { background: var(--track) }
+progress, progress::-webkit-progress-bar { border-radius: 8px }
+progress::-webkit-progress-value { background: var(--accent) }
+progress::-webkit-progress-value { border-radius: 8px }
+progress::-moz-progress-bar { background: var(--accent) }
+progress::-moz-progress-bar { border-radius: 8px }
+.project button { justify-self: start }
+.project button { color: var(--danger) }
+.project button { background: transparent }
+.project button { border-color: transparent }
+.project button { margin-inline-start: -9px }
+.project button { padding-inline: 8px }
+.project button { font-size: .875rem }
+
+:focus-visible { outline: 3px solid var(--accent) }
+:focus-visible { outline-offset: 2px }
+[hidden] { display: none }
+#message:empty, #warning:empty, #form-error:empty { margin: 0 }
+#warning, #form-error { color: var(--danger) }
+
+dialog { width: min(480px, calc(100% - 32px)) }
+dialog { padding: 20px }
+dialog { color: var(--text) }
+dialog::backdrop { background: var(--overlay) }
+dialog form, dialog label { display: grid }
+dialog form { gap: 12px }
+dialog label { gap: 4px }
+dialog h2 { margin-bottom: 12px }
+dialog textarea { min-height: 96px }
+dialog textarea { resize: vertical }
+.form-actions { display: flex }
+.form-actions { flex-wrap: wrap }
+.form-actions { gap: 8px }
+[aria-invalid="true"] { border-color: var(--danger) }
+
+@media (min-width: 768px) {
+  .toolbar { grid-template-columns: 1.75fr 1fr .9fr }
+  .toolbar { gap: var(--space) }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+@media (min-width: 1024px) {
+  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
