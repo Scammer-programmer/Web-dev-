@@ -1,0 +1,45 @@
+import { test, expect } from '@playwright/test'
+
+async function openBooking(page, start) {
+  const response = await page.request.get('/api/meta')
+  const { fixtureDates } = await response.json()
+  await page.goto('/spaces/2')
+  await page.getByRole('link', { name: 'Забронировать' }).click()
+  await page.getByRole('button', { name: 'Продолжить' }).click()
+  await page.getByLabel('Дата', { exact: true }).fill(fixtureDates.weekday)
+  await page.getByLabel('Начало (час)').fill(start)
+  await page.getByLabel('Продолжительность').fill('2')
+  await page.getByLabel('Количество участников').fill('2')
+  await page.getByRole('button', { name: 'Продолжить' }).click()
+  await page.getByLabel('Проектор').check()
+}
+
+test('Черновик остаётся после F5', async ({ page }) => {
+  await openBooking(page, '9')
+  await page.reload()
+  await expect(page.getByLabel('Проектор')).toBeChecked()
+  await expect(page.getByText('Итого: 2900 ₽')).toBeVisible()
+  await page.getByRole('button', { name: 'Назад' }).click()
+  await expect(page.getByLabel('Количество участников')).toHaveValue('2')
+  await expect(page.getByLabel('Продолжительность')).toHaveValue('2')
+})
+
+test('После конфликта можно поменять время и оформить бронь', async ({ page }) => {
+  await openBooking(page, '12')
+  const next = page.getByRole('button', { name: 'Продолжить' })
+  const confirm = page.getByRole('button', { name: 'Подтвердить' })
+  await next.click()
+  await confirm.click()
+  await expect(page).toHaveURL(/\/booking\/2\/2$/)
+  await expect(page.getByRole('alert')).toContainText('Свободно: 09:00')
+  await page.getByLabel('Начало (час)').fill('9')
+  await next.click()
+  await expect(page.getByLabel('Проектор')).toBeChecked()
+  await next.click()
+  await confirm.click()
+  await expect(page).toHaveURL(/\/confirmation\/\d+$/)
+  await expect(page.getByText('Итого: 2900 ₽')).toBeVisible()
+  await page.getByRole('main').getByText('Мои бронирования').click()
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.getByRole('article')).toContainText('Переговорная «Север»')
+})
