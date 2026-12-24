@@ -55,6 +55,67 @@ function showHistory(bookings, rooms) {
   if (!list.childElementCount) list.textContent = 'У вас пока нет бронирований.'
 }
 
+function showAnalytics(bookings, rooms) {
+  const from = document.querySelector('#date-from') //нач дата
+  const to = document.querySelector('#date-to') // конеч дата
+  const chart = document.querySelector('#chart') // блок для диаграммы
+ 
+  function update() {
+    let count = 0
+    let sum = 0
+    const byType = {}
+
+    for (const booking of bookings) {
+      /* пропускаем тестовые брони и даты вне периода */
+      if (booking.seed) continue
+      if (from.value && booking.date < from.value) continue
+      if (to.value && booking.date > to.value) continue
+      count++
+      sum += booking.total
+
+      /* считаем брони по типам помещений */
+      const room = rooms.find(item => item.id === booking.spaceId)
+      const type = room.type
+      byType[type] = (byType[type] || 0) + 1
+    }
+
+    /* если броней нет, на ноль не делим */
+    let average 
+
+    if (count > 0) {
+      average = sum / count
+    } else {
+      average = 0
+    }
+
+    document.querySelector('#booking-count').textContent = count
+    document.querySelector('#booking-sum').textContent = sum.toLocaleString('ru-RU') + ' ₽'
+    document.querySelector('#booking-average').textContent = average.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽'
+
+    chart.replaceChildren()
+    if (from.value && to.value && from.value > to.value) {
+      chart.textContent = 'Дата начала позже даты окончания.'
+    } else if (count === 0) {
+      chart.textContent = 'За выбранный период бронирований нет.'
+    }
+
+    for (const type in byType) {
+      const row = document.createElement('div')
+      row.className = 'chart-row'
+      const bar = document.createElement('div')
+      bar.className = 'bar'
+      /* ширина полоски в процентах */
+      bar.style.width = byType[type] / count * 100 + '%'
+      row.append(line(types[type]), bar, line(byType[type], 'strong'))
+      chart.append(row)
+    }
+  }
+
+  from.oninput = update
+  to.oninput = update
+  update()
+}
+
 async function load({ page, id }) {
   if (page !== 'booking') bookingData = null
   if (page === 'catalog') return [await api.spaces()]
@@ -71,8 +132,8 @@ async function load({ page, id }) {
     const booking = await api.booking(id)
     return [booking, await api.space(booking.spaceId)]
   }
-  if (page === 'history') return Promise.all([api.bookings(), api.spaces()])
-  return []
+  if (page === 'history' || page === 'analytics') return Promise.all([api.bookings(), api.spaces()])
+  return [] // Получение данных
 }
 
 async function render(route, error) {
@@ -94,7 +155,8 @@ async function render(route, error) {
   if (page === 'detail') showDetail(...data)
   if (page === 'confirmation') showResult(...data)
   if (page === 'history') showHistory(...data)
-  if (page === 'booking') showBooking(route, error, ...data)
+  if (page === 'analytics') showAnalytics(...data) // запуск аналитики 
+  if (page === 'booking') showBooking(route, error, ...data) 
   if (page === 'failure') app.querySelector('button').onclick = () => render(route)
 
   if (current !== pageNumber) return

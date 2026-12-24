@@ -4,12 +4,13 @@ function match(path) {
   if (path === '/') return { page: 'home' }
   if (path === '/spaces') return { page: 'catalog' }
   if (path === '/my-bookings') return { page: 'history' }
+  if (path === '/analytics') return { page: 'analytics' } //Добавлен роутер
 
   const detail = path.match(/^\/spaces\/(\d+)$/)
   if (detail) return { page: 'detail', id: Number(detail[1]) }
 
   const booking = path.match(/^\/booking\/(\d+)\/([1-4])$/)
-  if (booking) return { page: 'booking', id: Number(booking[1]), step: Number(booking[2]) }
+  if (booking) return { page: 'booking', id: Number(booking[1]), step: Number(booking[2]) } 
 
   const result = path.match(/^\/confirmation\/(\d+)$/)
   if (result) return { page: 'confirmation', id: Number(result[1]) }

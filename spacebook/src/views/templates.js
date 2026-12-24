@@ -106,6 +106,24 @@ export const confirmation = `
 export const history = `
   <h1>Мои бронирования</h1>
   <div id="bookings-list" class="grid"></div>`
+  // Добавил шаблон 
+export const analytics = ` 
+  <h1>Аналитика бронирований</h1>
+  <div class="stack">
+    <div class="fields">
+      <label>Дата начала<input type="date" id="date-from"></label>
+      <label>Дата окончания<input type="date" id="date-to"></label>
+    </div>
+    <div class="grid" aria-live="polite">
+      <div class="panel">Бронирований<p class="price" id="booking-count"></p></div>
+      <div class="panel">Общая стоимость<p class="price" id="booking-sum"></p></div>
+      <div class="panel">Средний чек<p class="price" id="booking-average"></p></div>
+    </div>
+    <section class="panel stack">
+      <h2>Бронирования по типам помещений</h2>
+      <div class="stack" id="chart" role="status"></div>
+    </section>
+  </div>`
 
 export const notFound = `
   <section class="panel">

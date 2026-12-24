@@ -61,6 +61,13 @@ main > a + h1 { margin-top: 16px; }
 .stack { display: grid; gap: 16px; min-width: 0; }
 .stack > h1 { margin: 0; }
 .price { font-size: 24px; font-weight: 700; }
+.chart-row {
+  display: grid;
+  grid-template-columns: 145px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.bar { height: 18px; background: var(--accent); border-radius: 4px; }
 #total { border-top: 1px solid var(--line); padding-top: 14px; }
 #summary { display: grid; gap: 6px; }
 #summary > p:nth-child(3) { margin-bottom: 10px; }
